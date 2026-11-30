@@ -7,7 +7,16 @@
   <p>Author: {{ book["author"] }}<br />
      Title: {{ book["title"] }}<br />
      {% if book["year"] != "" %}Year: {{ book["year"] }}<br />{% endif %}
-     {% if book["publisher"] != ""%}Publisher: {{ book["publisher"] }}{% endif %}
+     {% if book["publisher"] != "" %}Publisher: {{ book["publisher"] }}{% endif %}
+  </p>
+  {% endfor %}
+  {% for article in articles %}
+  <p>Author: {{ article["author"] }}<br />
+     Title: {{ article["title"] }}<br />
+     Journal: {{ article["journal"] }}<br />
+     Year: {{ article["year"] }}<br />
+     {% if article["volume"] != "" %}Volume: {{ article["volume"] }}{% endif %}<br />
+     {% if article["pages"] != "" %}Pages: {{ article["pages"] }}{% endif %}
   </p>
   {% endfor %}
   <p>

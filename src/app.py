@@ -44,7 +44,8 @@ def send_article():
 @app.route("/all_sources")
 def all_sources():
     books = sources.get_all_books()
-    return render_template("all_sources.html", books=books)
+    articles = sources.get_all_articles()
+    return render_template("all_sources.html", books=books, articles=articles)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

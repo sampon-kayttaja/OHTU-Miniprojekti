@@ -28,3 +28,20 @@ def get_all_books():
             }
         )
     return book_list
+
+def get_all_articles():
+    article_list = []
+    articles = db_helper.query("""SELECT author, title, journal, year, volume, pages
+                               FROM articles""")
+    for article in articles:
+        article_list.append(
+            {
+                "author": article[0],
+                "title": article[1],
+                "journal": article[2],
+                "year": article[3],
+                "volume": article[4],
+                "pages": article[5]
+            }
+        )
+    return article_list
