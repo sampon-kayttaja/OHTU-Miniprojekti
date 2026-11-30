@@ -12,6 +12,10 @@ def index():
 def new_book():
     return render_template("new_book.html")
 
+@app.route("/new_article")
+def new_article():
+    return render_template("new_article.html")
+
 @app.route("/send_book", methods=["POST"])
 def send_book():
     author = request.form.get("author")
@@ -20,6 +24,20 @@ def send_book():
     publisher = request.form.get("publisher")
 
     sources.insert_book(author, title, year, publisher)
+
+    return redirect("/")
+
+@app.route("/send_article", methods=["POST"])
+def send_article():
+    author = request.form.get("author")
+    title = request.form.get("title")
+    journal = request.form.get("journal")
+    year = request.form.get("year")
+    volume = request.form.get("volume")
+    pages = request.form.get("pages")
+    article = (author, title, journal, year, volume, pages)
+
+    sources.insert_article(article)
 
     return redirect("/")
 

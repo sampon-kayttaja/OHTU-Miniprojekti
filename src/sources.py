@@ -7,6 +7,14 @@ def insert_book(author, title, year, publisher):
         (author, title, year, publisher),
     )
 
+def insert_article(article):
+
+    db_helper.execute(
+        """INSERT INTO articles (author, title, journal, year, volume, pages)
+        VALUES (?, ?, ?, ?, ?, ?)""",
+        (article[0], article[1], article[2], article[3], article[4], article[5])
+    )
+
 def get_all_books():
     book_list = []
     books = db_helper.query("SELECT * FROM books")

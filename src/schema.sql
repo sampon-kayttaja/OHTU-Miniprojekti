@@ -5,3 +5,13 @@ CREATE TABLE IF NOT EXISTS books (
     year TEXT,
     publisher TEXT
 );
+
+CREATE TABLE IF NOT EXISTS articles (
+    id INTEGER PRIMARY KEY,
+    author TEXT NOT NULL,
+    title TEXT NOT NULL,
+    journal TEXT NOT NULL,
+    year TEXT NOT NULL,
+    volume TEXT,
+    pages TEXT
+);

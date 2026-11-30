@@ -1,0 +1,33 @@
+{% extends "layout.html" %} {% block title %}Lisää lähde{% endblock %}
+{% block body %}
+<form action="/send_article" method="post">
+  <p>
+    <label for="author">Author</label>: <br />
+    <input type="text" name="author" id="author" maxlength="1000" required />
+  </p>
+  <p>
+    <label for="title">Title</label>: <br />
+    <input type="text" name="title" id="title" maxlength="1000" required />
+  </p>
+  <p>
+    <label for="journal">Journal</label>: <br />
+    <input type="text" name="journal" id="journal" maxlength="1000" required />
+  </p>
+  <p>
+    <label for="year">Year</label>: <br />
+    <input type="text" name="year" id="year" size="8" pattern="[0-9]{4}" required />
+  </p>
+  <p>
+    <label for="volume">Volume</label>: <br />
+    <input type="text" name="volume" id="volume" maxlength="100" />
+  </p>
+  <p>
+    <label for="pages">Pages</label>: <br />
+    <input type="text" name="pages" id="pages" maxlength="100" />
+  </p>
+  <input type="submit" value="Tallenna" />
+</form>
+<p>
+  <button type="button" onclick="location.href='/'">Peruuta</button>
+</p>
+{% endblock %}
