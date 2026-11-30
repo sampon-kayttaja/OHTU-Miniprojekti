@@ -10,6 +10,7 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pre-commit>=4.7.0",
     "pylint>=4.1.5",
     "robotframework>=7.5.1",
     "robotframework-browser-batteries>=21.0.0",
