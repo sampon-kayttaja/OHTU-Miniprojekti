@@ -6,6 +6,7 @@ ${SERVER}     127.0.0.1:5000
 ${DELAY}      500ms
 ${HOME_URL}   http://${SERVER}
 ${NEW_BOOK_URL}  http://${SERVER}/new_book
+${NEW_ARTICLE_URL}  http://${SERVER}/new_article
 ${ALL_SOURCES_URL}  http://${SERVER}/all_sources
 ${BROWSER}    chromium
 ${HEADLESS}   false
@@ -26,6 +27,9 @@ Go To Home Page
 Go To New Book Page
     Go To  ${NEW_BOOK_URL}
 
+Go To New Article Page
+    Go To  ${NEW_ARTICLE_URL}
+
 Go To All Sources Page
     Go To  ${ALL_SOURCES_URL}
 
@@ -42,3 +46,15 @@ Add Book
     Fill Text  id=year  ${year}
     Fill Text  id=publisher  ${publisher}
     Click  text=Tallenna
+
+Add Article
+    [Arguments]  ${author}  ${title}  ${journal}  ${year}  ${volume}  ${pages}
+    Go To New Article Page
+    Fill Text  id=author  ${author}
+    Fill Text  id=title  ${title}
+    Fill Text  id=journal  ${journal}
+    Fill Text  id=year  ${year}
+    Fill Text  id=volume  ${volume}
+    Fill Text  id=pages  ${pages}
+    Click  text=Tallenna
+
