@@ -20,6 +20,8 @@ jobs:
           node-version: "22"
       - name: Install dependencies
         run: uv sync
+      - name: Run Pylint
+        run: uv run pylint src
       - name: Initialize Browser library
         run: uv run rfbrowser init --with-deps chromium
       - name: Init database
