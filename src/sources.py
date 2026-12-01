@@ -45,3 +45,29 @@ def get_all_articles():
             }
         )
     return article_list
+
+def get_book_by_id(book_id):
+    book = db_helper.query("SELECT * FROM books WHERE id = ?", (book_id,))
+    if book:
+        return {
+            "id": book[0][0],
+            "author": book[0][1],
+            "title": book[0][2],
+            "year": book[0][3],
+            "publisher": book[0][4]
+        }
+    return None
+
+def get_article_by_id(article_id):
+    article = db_helper.query("SELECT * FROM articles WHERE id = ?", (article_id,))
+    if article:
+        return {
+            "id": article[0][0],
+            "author": article[0][1],
+            "title": article[0][2],
+            "journal": article[0][3],
+            "year": article[0][4],
+            "volume": article[0][5],
+            "pages": article[0][6]
+        }
+    return None

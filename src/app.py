@@ -47,5 +47,15 @@ def all_sources():
     articles = sources.get_all_articles()
     return render_template("all_sources.html", books=books, articles=articles)
 
+@app.route("/book/<int:book_id>")
+def view_book(book_id):
+    book = sources.get_book_by_id(book_id)
+    return render_template("book.html", book=book)
+
+@app.route("/article/<int:article_id>")
+def view_article(article_id):
+    article = sources.get_article_by_id(article_id)
+    return render_template("article.html", article=article)
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)
