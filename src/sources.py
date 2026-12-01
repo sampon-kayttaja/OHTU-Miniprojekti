@@ -21,6 +21,7 @@ def get_all_books():
     for book in books:
         book_list.append(
             {
+                "id": book[0],
                 "author": book[1],
                 "title": book[2],
                 "year": book[3],
@@ -36,12 +37,13 @@ def get_all_articles():
     for article in articles:
         article_list.append(
             {
-                "author": article[0],
-                "title": article[1],
-                "journal": article[2],
-                "year": article[3],
-                "volume": article[4],
-                "pages": article[5]
+                "id": article[0],
+                "author": article[1],
+                "title": article[2],
+                "journal": article[3],
+                "year": article[4],
+                "volume": article[5],
+                "pages": article[6]
             }
         )
     return article_list

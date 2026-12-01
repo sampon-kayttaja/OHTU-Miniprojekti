@@ -9,6 +9,7 @@
      {% if book["year"] != "" %}Year: {{ book["year"] }}<br />{% endif %}
      {% if book["publisher"] != "" %}Publisher: {{ book["publisher"] }}{% endif %}
   </p>
+  <a href="/book/{{ book['id'] }}">BibTeX</a>
   {% endfor %}
   {% for article in articles %}
   <p>Author: {{ article["author"] }}<br />
@@ -18,6 +19,7 @@
      {% if article["volume"] != "" %}Volume: {{ article["volume"] }}{% endif %}<br />
      {% if article["pages"] != "" %}Pages: {{ article["pages"] }}{% endif %}
   </p>
+  <a href="/article/{{ article['id'] }}">BibTeX</a>
   {% endfor %}
   <p>
     <button type="button" onclick="location.href='/'">Takaisin</button>
