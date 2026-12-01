@@ -32,7 +32,7 @@ def get_all_books():
 
 def get_all_articles():
     article_list = []
-    articles = db_helper.query("""SELECT author, title, journal, year, volume, pages
+    articles = db_helper.query("""SELECT id, author, title, journal, year, volume, pages
                                FROM articles""")
     for article in articles:
         article_list.append(
