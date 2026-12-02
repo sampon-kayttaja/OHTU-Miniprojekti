@@ -1,4 +1,18 @@
-{% extends "layout.html" %} {% block title %}BibTeX-viitesovellus{% endblock %}
+{% extends "layout.html" %} {% block title %}{{ article["title"] }}{% endblock %}
 {% block body %}
-
+<h1>{{ article["title"] }}</h1>
+<label for="bibtex">BibTeX</label><br />
+<textarea id="bibtex" rows="8" cols="60" readonly>
+@article{article{{ article["id"] }},
+	author = "{{ article["author"] }}",
+	title = "{{ article["title"] }}",
+	journal = "{{ article["journal"] }}",
+	year = {{ article["year"] }},{% if article["volume"] %}
+	volume = "{{ article["volume"] }}",{% endif %}{% if article["pages"] %}
+	pages = "{{ article["pages"] }}",{% endif %}
+}
+</textarea>
+<p>
+<button type="button" onclick="location.href='/all_sources'">Takaisin</button>
+</p>
 {% endblock %}
