@@ -11,7 +11,7 @@ User Can List All Added Sources
 
     Go To All Sources Page
 
-    Get Text  h1  contains  Kaikki lähteet
+    Get Text  h2  contains  Kaikki lähteet
     Get Text  body  contains  Tuhat loistavaa aurinkoa
     Get Text  body  contains  Sinuhe egyptiläinen
     Get Text  body  contains  Zur Elektrodynamik bewegter Körper
