@@ -4,10 +4,10 @@
 <label for="bibtex">BibTeX</label><br />
 <textarea id="bibtex" rows="8" cols="60" readonly>
 @book{book{{ book["id"] }},
-	author = "{{ book["author"] }}",
-	title = "{{ book["title"] }}",{% if book["year"] %}
-	year = {{ book["year"] }},{% endif %}{% if book["publisher"] %}
-	publisher = "{{ book["publisher"] }}",{% endif %}
+  author    = "{{ book["author"] }}",
+  title     = "{{ book["title"] }}",{% if book["year"] %}
+  year      = {{ book["year"] }},{% endif %}{% if book["publisher"] %}
+  publisher = "{{ book["publisher"] }}",{% endif %}
 }
 </textarea>
 <p>
