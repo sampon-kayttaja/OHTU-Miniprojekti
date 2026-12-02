@@ -17,7 +17,7 @@ def insert_article(article):
 
 def get_all_books():
     book_list = []
-    books = db_helper.query("SELECT * FROM books")
+    books = db_helper.query("SELECT id, author, title, year, publisher FROM books")
     for book in books:
         book_list.append(
             {
@@ -49,7 +49,8 @@ def get_all_articles():
     return article_list
 
 def get_book_by_id(book_id):
-    book = db_helper.query("SELECT * FROM books WHERE id = ?", (book_id,))
+    book = db_helper.query("""SELECT id, author, title, year, publisher
+                           FROM books WHERE id = ?""", (book_id,))
     if book:
         return {
             "id": book[0][0],
@@ -61,7 +62,8 @@ def get_book_by_id(book_id):
     return None
 
 def get_article_by_id(article_id):
-    article = db_helper.query("SELECT * FROM articles WHERE id = ?", (article_id,))
+    article = db_helper.query("""SELECT id, author, title, journal, year, volume, pages
+                              FROM articles WHERE id = ?""", (article_id,))
     if article:
         return {
             "id": article[0][0],
