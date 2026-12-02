@@ -1,6 +1,6 @@
 {% extends "layout.html" %} {% block title %}{{ article["title"] }}{% endblock %}
 {% block body %}
-<h1>{{ article["title"] }}</h1>
+<h2>{{ article["title"] }}</h2>
 <label for="bibtex">BibTeX</label><br />
 <textarea id="bibtex" rows="8" cols="60" readonly>
 @article{article{{ article["id"] }},

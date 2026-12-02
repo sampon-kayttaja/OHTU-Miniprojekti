@@ -1,8 +1,10 @@
-{% extends "layout.html" %} {% block title %}BibTeX-viitesovellus{% endblock %}
+{% extends "layout.html" %}
+
+{% block title %}BibTeX-viitesovellus{% endblock %}
+
 {% block body %}
 
-<h1>Kaikki lähteet</h1>
-
+<h2>Kaikki lähteet</h2>
   {% for book in books %}
   <p>Author: {{ book["author"] }}<br />
      Title: {{ book["title"] }}<br />
