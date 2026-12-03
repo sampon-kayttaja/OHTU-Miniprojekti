@@ -15,3 +15,11 @@ CREATE TABLE IF NOT EXISTS articles (
     volume TEXT,
     pages TEXT
 );
+
+CREATE TABLE IF NOT EXISTS inproceedings (
+    id INTEGER PRIMARY KEY,
+    author TEXT NOT NULL,
+    title TEXT NOT NULL,
+    year TEXT NOT NULL,
+    booktitle TEXT NOT NULL
+);

@@ -7,6 +7,7 @@ ${DELAY}      500ms
 ${HOME_URL}   http://${SERVER}
 ${NEW_BOOK_URL}  http://${SERVER}/new_book
 ${NEW_ARTICLE_URL}  http://${SERVER}/new_article
+${NEW_INPROCEEDINGS_URL}  http://${SERVER}/new_inproceedings
 ${ALL_SOURCES_URL}  http://${SERVER}/all_sources
 ${BROWSER}    chromium
 ${HEADLESS}   false
@@ -29,6 +30,9 @@ Go To New Book Page
 
 Go To New Article Page
     Go To  ${NEW_ARTICLE_URL}
+
+Go To New Inproceedings Page
+    Go To  ${NEW_INPROCEEDINGS_URL}
 
 Go To All Sources Page
     Go To  ${ALL_SOURCES_URL}
@@ -58,3 +62,11 @@ Add Article
     Fill Text  id=pages  ${pages}
     Click  text=Tallenna
 
+Add Inproceedings
+    [Arguments]  ${author}  ${title}  ${year}  ${booktitle}
+    Go To New Inproceedings Page
+    Fill Text  id=author  ${author}
+    Fill Text  id=title  ${title}
+    Fill Text  id=year  ${year}
+    Fill Text  id=booktitle  ${booktitle}
+    Click  text=Tallenna

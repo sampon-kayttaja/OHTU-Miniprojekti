@@ -35,6 +35,17 @@
 
   {% endfor %}
 
+    {% for instance in inproceedings %}
+    
+  <p>Author: {{ instance["author"] }}<br />
+     Title: {{ instance["title"] }}<br />
+     Year: {{ instance["year"] }}<br />
+     Book title: {{ instance["booktitle"] }}
+  </p>
+  
+  <a href="/inproceedings/{{ instance['id'] }}">BibTeX</a>
+  {% endfor %}
+
   <p>
     <button type="button" onclick="location.href='/'">Takaisin</button>
   </p>

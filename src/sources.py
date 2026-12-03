@@ -15,6 +15,14 @@ def insert_article(article):
         (article[0], article[1], article[2], article[3], article[4], article[5])
     )
 
+def insert_inproceedings(inproceedings):
+
+    db_helper.execute(
+        """INSERT INTO inproceedings (author, title, year, booktitle)
+        VALUES (?, ?, ?, ?)""",
+        (inproceedings[0], inproceedings[1], inproceedings[2], inproceedings[3])
+    )
+
 def get_all_books():
     book_list = []
     books = db_helper.query("SELECT id, author, title, year, publisher FROM books")
@@ -48,6 +56,22 @@ def get_all_articles():
         )
     return article_list
 
+def get_all_inproceedings():
+    inproceedings_list = []
+    inproceedings = db_helper.query("""SELECT id, author, title, year, booktitle
+                               FROM inproceedings""")
+    for instance in inproceedings:
+        inproceedings_list.append(
+            {
+                "id": instance[0],
+                "author": instance[1],
+                "title": instance[2],
+                "year": instance[3],
+                "booktitle": instance[4]
+            }
+        )
+    return inproceedings_list
+
 def get_book_by_id(book_id):
     book = db_helper.query("""SELECT id, author, title, year, publisher
                            FROM books WHERE id = ?""", (book_id,))
@@ -73,5 +97,18 @@ def get_article_by_id(article_id):
             "year": article[0][4],
             "volume": article[0][5],
             "pages": article[0][6]
+        }
+    return None
+
+def get_inproceedings_by_id(inproceedings_id):
+    inproceedings = db_helper.query("""SELECT id, author, title, year, booktitle
+                              FROM inproceedings WHERE id = ?""", (inproceedings_id,))
+    if inproceedings:
+        return {
+            "id": inproceedings[0][0],
+            "author": inproceedings[0][1],
+            "title": inproceedings[0][2],
+            "year": inproceedings[0][3],
+            "booktitle": inproceedings[0][4]
         }
     return None

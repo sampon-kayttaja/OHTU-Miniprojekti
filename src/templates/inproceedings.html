@@ -1,0 +1,16 @@
+{% extends "layout.html" %} {% block title %}{{ inproceedings["title"] }}{% endblock %}
+{% block body %}
+<h2>{{ inproceedings["title"] }}</h2>
+<label for="bibtex">BibTeX</label><br />
+<textarea id="bibtex" rows="8" cols="60" readonly>
+@inproceedings{inproceedings{{ inproceedings["id"] }},
+  author    = "{{ inproceedings["author"] }}",
+  title     = "{{ inproceedings["title"] }}",
+  year      = {{ inproceedings["year"] }},
+  booktitle = "{{ inproceedings["booktitle"] }}"
+}
+</textarea>
+<p>
+<button type="button" onclick="location.href='/all_sources'">Takaisin</button>
+</p>
+{% endblock %}

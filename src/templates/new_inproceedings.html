@@ -1,0 +1,39 @@
+{% extends "layout.html" %}
+
+{% block title %}Lisää lähde{% endblock %}
+
+{% block body %}
+
+<section class="form-section">
+  <h2>Lisää uusi konferenssiartikkeli</h2>
+
+<form action="/send_inproceedings" method="post">
+  <p>
+    <label for="author">Author</label>: <br />
+    <input type="text" name="author" id="author" 
+            maxlength="1000" required />
+  </p>
+
+  <p>
+    <label for="title">Title</label>: <br />
+    <input type="text" name="title" id="title" 
+            maxlength="1000" required />
+  </p>
+
+  <p>
+    <label for="year">Year</label>: <br />
+    <input type="text" name="year" id="year" 
+            pattern="[0-9]{4}" required />
+  </p>
+
+  <p>
+    <label for="booktitle">Book title</label>: <br />
+    <input type="text" name="booktitle" id="booktitle" maxlength="100" />
+  </p>
+
+  <button type="submit">Tallenna</button>
+  </form>
+  
+  <a href="/">Takaisin</a>
+</section>
+{% endblock %}
