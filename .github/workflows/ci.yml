@@ -32,3 +32,5 @@ jobs:
           sleep 5
       - name: Run tests
         run: uv run robot --variable HEADLESS:true src/story_tests
+      - name: Run unittests
+        run: uv run pytest src
