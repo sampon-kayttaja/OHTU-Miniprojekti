@@ -20,6 +20,10 @@ def new_article():
 def new_inproceedings():
     return render_template("new_inproceedings.html")
 
+@app.route("/new_misc")
+def new_misc():
+    return render_template("new_misc.html")
+
 @app.route("/send_book", methods=["POST"])
 def send_book():
     author = request.form.get("author")
@@ -57,13 +61,27 @@ def send_inproceedings():
 
     return redirect("/")
 
+@app.route("/send_misc", methods=["POST"])
+def send_misc():
+    author = request.form.get("author")
+    title = request.form.get("title")
+    year = request.form.get("year")
+    url = request.form.get("url")
+    urldate = request.form.get("urldate")
+    misc = (author, title, year, url, urldate)
+
+    sources.insert_misc(misc)
+
+    return redirect("/")
+
 @app.route("/all_sources")
 def all_sources():
     books = sources.get_all_books()
     articles = sources.get_all_articles()
     inproceedings = sources.get_all_inproceedings()
+    misc = sources.get_all_misc()
     return render_template("all_sources.html", books=books, articles=articles,
-                            inproceedings=inproceedings)
+                            inproceedings=inproceedings, misc=misc)
 
 @app.route("/book/<int:book_id>")
 def view_book(book_id):
@@ -79,6 +97,11 @@ def view_article(article_id):
 def view_inproceedings(inproceedings_id):
     inproceedings = sources.get_inproceedings_by_id(inproceedings_id)
     return render_template("inproceedings.html", inproceedings=inproceedings)
+
+@app.route("/misc/<int:misc_id>")
+def view_misc(misc_id):
+    misc = sources.get_misc_by_id(misc_id)
+    return render_template("misc.html", misc=misc)
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

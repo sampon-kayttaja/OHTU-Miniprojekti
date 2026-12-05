@@ -35,7 +35,7 @@
 
   {% endfor %}
 
-    {% for instance in inproceedings %}
+  {% for instance in inproceedings %}
     
   <p>Author: {{ instance["author"] }}<br />
      Title: {{ instance["title"] }}<br />
@@ -44,6 +44,18 @@
   </p>
   
   <a href="/inproceedings/{{ instance['id'] }}">BibTeX</a>
+  {% endfor %}
+
+  {% for instance in misc %}
+    
+  <p>Author: {{ instance["author"] }}<br />
+     Title: {{ instance["title"] }}<br />
+     {% if instance["year"] != "" %}Year: {{ instance["year"] }}{% endif %}<br />
+     URL: {{ instance["url"] }}<br />
+     Retrieved: {{ instance["urldate"] }}
+  </p>
+  
+  <a href="/misc/{{ instance['id'] }}">BibTeX</a>
   {% endfor %}
 
   <p>

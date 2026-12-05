@@ -23,6 +23,14 @@ def insert_inproceedings(inproceedings):
         (inproceedings[0], inproceedings[1], inproceedings[2], inproceedings[3])
     )
 
+def insert_misc(misc):
+
+    db_helper.execute(
+        """INSERT INTO misc (author, title, year, url, urldate)
+        VALUES (?, ?, ?, ?, ?)""",
+        (misc[0], misc[1], misc[2], misc[3], misc[4])
+    )
+
 def get_all_books():
     book_list = []
     books = db_helper.query("SELECT id, author, title, year, publisher FROM books")
@@ -72,6 +80,23 @@ def get_all_inproceedings():
         )
     return inproceedings_list
 
+def get_all_misc():
+    misc_list = []
+    misc = db_helper.query("""SELECT id, author, title, year, url, urldate
+                               FROM misc""")
+    for instance in misc:
+        misc_list.append(
+            {
+                "id": instance[0],
+                "author": instance[1],
+                "title": instance[2],
+                "year": instance[3],
+                "url": instance[4],
+                "urldate": instance[5]
+            }
+        )
+    return misc_list
+
 def get_book_by_id(book_id):
     book = db_helper.query("""SELECT id, author, title, year, publisher
                            FROM books WHERE id = ?""", (book_id,))
@@ -110,5 +135,19 @@ def get_inproceedings_by_id(inproceedings_id):
             "title": inproceedings[0][2],
             "year": inproceedings[0][3],
             "booktitle": inproceedings[0][4]
+        }
+    return None
+
+def get_misc_by_id(misc_id):
+    misc = db_helper.query("""SELECT id, author, title, year, url, urldate
+                              FROM misc WHERE id = ?""", (misc_id,))
+    if misc:
+        return {
+            "id": misc[0][0],
+            "author": misc[0][1],
+            "title": misc[0][2],
+            "year": misc[0][3],
+            "url": misc[0][4],
+            "urldate": misc[0][5]
         }
     return None

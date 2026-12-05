@@ -1,0 +1,17 @@
+{% extends "layout.html" %} {% block title %}{{ misc["title"] }}{% endblock %}
+{% block body %}
+<h2>{{ misc["title"] }}</h2>
+<label for="bibtex">BibTeX</label><br />
+<textarea id="bibtex" rows="8" cols="60" readonly>
+@misc{misc{{ misc["id"] }},
+  author    = "{{ misc["author"] }}",
+  title     = "{{ misc["title"] }}",{% if misc["year"] %}
+  year      = {{ misc["year"] }},{% endif %}
+  url       = "{{ misc["url"] }}",
+  urldate   = "{{ misc["urldate"] }}"
+}
+</textarea>
+<p>
+<button type="button" onclick="location.href='/all_sources'">Takaisin</button>
+</p>
+{% endblock %}

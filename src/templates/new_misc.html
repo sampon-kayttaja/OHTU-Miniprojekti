@@ -1,0 +1,45 @@
+{% extends "layout.html" %}
+
+{% block title %}Lisää lähde{% endblock %}
+
+{% block body %}
+
+<section class="form-section">
+  <h2>Lisää uusi misc-tyyppinen lähde</h2>
+
+<form action="/send_misc" method="post">
+  <p>
+    <label for="author">Author</label>: <br />
+    <input type="text" name="author" id="author" 
+            maxlength="1000" required />
+  </p>
+
+  <p>
+    <label for="title">Title</label>: <br />
+    <input type="text" name="title" id="title" 
+            maxlength="1000" required />
+  </p>
+
+  <p>
+    <label for="year">Year</label>: <br />
+    <input type="text" name="year" id="year" 
+            pattern="[0-9]{4}" />
+  </p>
+
+  <p>
+    <label for="url">URL</label>: <br />
+    <input type="text" name="url" id="url" maxlength="1000" required />
+  </p>
+
+  <p>
+    <label for="urldate">Retrieved</label>: <br />
+    <input type="text" name="urldate" id="urldate"
+            pattern="[0-9\.\-]{4,10}" required />
+  </p>
+
+  <button type="submit">Tallenna</button>
+  </form>
+  
+  <button type="button" onclick="location.href='/'">Takaisin</button>
+</section>
+{% endblock %}
