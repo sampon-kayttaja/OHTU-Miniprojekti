@@ -23,3 +23,12 @@ CREATE TABLE IF NOT EXISTS inproceedings (
     year TEXT NOT NULL,
     booktitle TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS misc (
+    id INTEGER PRIMARY KEY,
+    author TEXT NOT NULL,
+    title TEXT NOT NULL,
+    year TEXT,
+    url TEXT NOT NULL,
+    urldate TEXT NOT NULL
+);
