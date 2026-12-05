@@ -8,6 +8,7 @@ ${HOME_URL}   http://${SERVER}
 ${NEW_BOOK_URL}  http://${SERVER}/new_book
 ${NEW_ARTICLE_URL}  http://${SERVER}/new_article
 ${NEW_INPROCEEDINGS_URL}  http://${SERVER}/new_inproceedings
+${NEW_MISC_URL}  http://${SERVER}/new_misc
 ${ALL_SOURCES_URL}  http://${SERVER}/all_sources
 ${BROWSER}    chromium
 ${HEADLESS}   false
@@ -33,6 +34,9 @@ Go To New Article Page
 
 Go To New Inproceedings Page
     Go To  ${NEW_INPROCEEDINGS_URL}
+
+Go To New Misc Page
+    Go To  ${NEW_MISC_URL}
 
 Go To All Sources Page
     Go To  ${ALL_SOURCES_URL}
@@ -69,4 +73,14 @@ Add Inproceedings
     Fill Text  id=title  ${title}
     Fill Text  id=year  ${year}
     Fill Text  id=booktitle  ${booktitle}
+    Click  text=Tallenna
+
+Add Misc
+    [Arguments]  ${author}  ${title}  ${year}  ${url}  ${urldate}
+    Go To New Misc Page
+    Fill Text  id=author  ${author}
+    Fill Text  id=title  ${title}
+    Fill Text  id=year  ${year}
+    Fill Text  id=url  ${url}
+    Fill Text  id=urldate  ${urldate}
     Click  text=Tallenna
