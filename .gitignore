@@ -7,7 +7,8 @@ data/
 
 .pytest_cache/
 .coverage
-htmlcov/
+htmlcov/*
+!htmlcov/index.html
 
 dist/
 build/

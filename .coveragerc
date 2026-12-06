@@ -1,2 +1,7 @@
 [run]
 source = src
+omit =
+    src/tests/*
+    src/db_helper.py
+    src/app.py
+    src/seed.py

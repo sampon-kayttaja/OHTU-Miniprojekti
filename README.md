@@ -8,3 +8,5 @@ Miniprojekti Ohjelmistotuotanto-kurssia varten.
 [Pelisäännöt](./pelisaannot.md)
 
 [DoD](./dod.md)
+
+[Testauskattavuus](./htmlcov/index.html)
