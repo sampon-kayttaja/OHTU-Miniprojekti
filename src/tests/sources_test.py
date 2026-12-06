@@ -23,7 +23,7 @@ class TestSources(unittest.TestCase):
         self.app_context.push()
         self.addCleanup(self.app_context.pop)
 
-        self.book, self.article, self.inproceedings = self._insert_test_sources()
+        self.book, self.article, self.inproceedings, self.misc = self._insert_test_sources()
 
     def _insert_test_sources(self):
         db_helper.init_database()
@@ -51,11 +51,20 @@ class TestSources(unittest.TestCase):
             "year": "2024",
             "booktitle": "Conference",
         }
+        self.misc = {
+            "id": 1,
+            "author": "Author",
+            "title": "Title",
+            "year": "2024",
+            "url": "https://example.com",
+            "urldate": "2026-12-06",
+        }
 
         sources.insert_book("Author", "Title", "2024", "Publisher")
         sources.insert_article(("Author", "Title", "Journal", "2024", "1", "10-20"))
         sources.insert_inproceedings(("Author", "Title", "2024", "Conference"))
-        return self.book, self.article, self.inproceedings
+        sources.insert_misc(("Author", "Title", "2024", "https://example.com", "2026-12-06"))
+        return self.book, self.article, self.inproceedings, self.misc
 
     def test_get_all_books_returns_books(self):
         self.assertEqual(sources.get_all_books(), [self.book])
@@ -88,6 +97,18 @@ class TestSources(unittest.TestCase):
     def test_get_unknown_inproceedings_returns_none(self):
         self.assertIsNone(sources.get_inproceedings_by_id(99))
 
+    def test_get_all_misc_returns_misc(self):
+        self.assertEqual(
+            sources.get_all_misc(), [self.misc]
+        )
+
+    def test_get_misc_by_id_returns_misc(self):
+        self.assertEqual(
+            sources.get_misc_by_id(1), self.misc
+        )
+
+    def test_get_unknown_misc_returns_none(self):
+        self.assertIsNone(sources.get_misc_by_id(99))
 
 if __name__ == "__main__":
     unittest.main()
