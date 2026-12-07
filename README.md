@@ -9,4 +9,4 @@ Miniprojekti Ohjelmistotuotanto-kurssia varten.
 
 [DoD](./dod.md)
 
-[Testauskattavuus](./htmlcov/index.html)
+[![codecov](https://codecov.io/gh/sampon-kayttaja/OHTU-Miniprojekti/graph/badge.svg?token=3CZ19T244Z)](https://codecov.io/gh/sampon-kayttaja/OHTU-Miniprojekti)

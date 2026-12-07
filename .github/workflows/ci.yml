@@ -33,7 +33,7 @@ jobs:
       - name: Run tests
         run: uv run robot --variable HEADLESS:true --exclude disabled src/story_tests
       - name: Run unittests
-        run: uv run pytest src
+        run: uv run coverage run --branch -m pytest src
       - name: Coverage report
         run: uv run coverage xml
       - name: Coverage report to Codecov
