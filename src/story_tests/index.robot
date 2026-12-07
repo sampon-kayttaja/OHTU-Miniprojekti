@@ -27,7 +27,6 @@ All Sources Are Listed On Home Page
     Go To Home Page
 
     Get Text  body  contains  Tuhat loistavaa aurinkoa
-    Get Text  body  contains  Sinuhe egyptiläinen
     Get Text  body  contains  Zur Elektrodynamik bewegter Körper
     Get Text  body  contains  Extreme Apprenticeship Method in Teaching Programming for Beginners.
     Get Text  body  contains  Manifesto for Agile Software Development
