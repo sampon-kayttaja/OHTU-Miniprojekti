@@ -88,8 +88,11 @@ def all_sources():
     return render_template("all_sources.html", books=books, articles=articles,
                             inproceedings=inproceedings, misc=misc)
 
-@app.route("/filter_sources")
-def filter_sources(author=None, title=None):
+@app.route("/filter_sources", methods=["POST"])
+def filter_sources():
+    author = request.form.get("author").strip() or None
+    title = request.form.get("title").strip() or None
+
     books = sources.get_all_books(author=author, title=title)
     articles = sources.get_all_articles(author=author, title=title)
     inproceedings = sources.get_all_inproceedings(author=author, title=title)
