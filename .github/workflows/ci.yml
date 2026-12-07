@@ -34,3 +34,9 @@ jobs:
         run: uv run robot --variable HEADLESS:true --exclude disabled src/story_tests
       - name: Run unittests
         run: uv run pytest src
+      - name: Coverage report
+        run: uv run coverage xml
+      - name: Coverage report to Codecov
+        uses: codecov/codecov-action@v5
+        env:
+          CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
