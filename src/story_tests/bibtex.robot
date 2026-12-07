@@ -35,4 +35,15 @@ Inproceedings BibTeX Formatting Is Correct
     Get Text  id=bibtex  contains  title     = "BibTeX Inproceedings Formatting Check"
     Get Text  id=bibtex  contains  year      = 2026,
     Get Text  id=bibtex  contains  booktitle = "Test Conference"
+
+Misc BibTeX Formatting is Correct
+    Add Misc  Kent Beck and others  Manifesto for Agile Software Development  2001  https://agilemanifesto.org/  2026-12-05
+    Go To All Sources Page
+    Click  xpath=(//p[contains(., "Manifesto for Agile Software Development")]/following-sibling::a)[1]
+    Get Text  id=bibtex  contains  @misc{misc
+    Get Text  id=bibtex  contains  author    = "Kent Beck and others"
+    Get Text  id=bibtex  contains  title     = "Manifesto for Agile Software Development"
+    Get Text  id=bibtex  contains  year      = 2001,
+    Get Text  id=bibtex  contains  url       = "https://agilemanifesto.org/"
+    Get Text  id=bibtex  contains  urldate   = "2026-12-05"
   
