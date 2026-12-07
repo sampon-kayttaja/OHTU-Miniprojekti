@@ -3,64 +3,9 @@
 {% block title %}BibTeX-viitesovellus{% endblock %}
 
 {% block body %}
-
-<section class="form-section">
-<h2>Kaikki lähteet</h2>
-
-  {% for book in books %}
-
-  <p>
-    Author: {{ book["author"] }}<br />
-     Title: {{ book["title"] }}<br />
-     {% if book["year"] != "" %}Year: {{ book["year"] }}<br />{% endif %}
-     {% if book["publisher"] != "" %}Publisher: {{ book["publisher"] }}{% endif %}
-  </p>
-
-  <a href="/book/{{ book['id'] }}">BibTeX</a>
-
-  {% endfor %}
-
-  {% for article in articles %}
-
-  <p>
-    Author: {{ article["author"] }}<br />
-     Title: {{ article["title"] }}<br />
-     Journal: {{ article["journal"] }}<br />
-     Year: {{ article["year"] }}<br />
-     {% if article["volume"] != "" %}Volume: {{ article["volume"] }}{% endif %}<br />
-     {% if article["pages"] != "" %}Pages: {{ article["pages"] }}{% endif %}
-  </p>
-
-  <a href="/article/{{ article['id'] }}">BibTeX</a>
-
-  {% endfor %}
-
-  {% for instance in inproceedings %}
-    
-  <p>Author: {{ instance["author"] }}<br />
-     Title: {{ instance["title"] }}<br />
-     Year: {{ instance["year"] }}<br />
-     Book title: {{ instance["booktitle"] }}
-  </p>
-  
-  <a href="/inproceedings/{{ instance['id'] }}">BibTeX</a>
-  {% endfor %}
-
-  {% for instance in misc %}
-    
-  <p>Author: {{ instance["author"] }}<br />
-     Title: {{ instance["title"] }}<br />
-     {% if instance["year"] != "" %}Year: {{ instance["year"] }}{% endif %}<br />
-     URL: {{ instance["url"] }}<br />
-     Retrieved: {{ instance["urldate"] }}
-  </p>
-  
-  <a href="/misc/{{ instance['id'] }}">BibTeX</a>
-  {% endfor %}
-
-  <p>
-    <button type="button" onclick="location.href='/'">Takaisin</button>
-  </p>
-</section>
+{% include "source_list.html" %}
+<p>
+  <button type="button" onclick="location.href='/'">Takaisin</button>
+</p>
 
 {% endblock %}

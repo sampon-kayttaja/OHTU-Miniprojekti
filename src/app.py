@@ -6,7 +6,12 @@ app = Flask(__name__)
 
 @app.route("/")
 def index():
-    return render_template("index.html")
+    books = sources.get_all_books()
+    articles = sources.get_all_articles()
+    inproceedings = sources.get_all_inproceedings()
+    misc = sources.get_all_misc()
+    return render_template("index.html", books=books, articles=articles,
+                            inproceedings=inproceedings, misc=misc)
 
 @app.route("/new_book")
 def new_book():
