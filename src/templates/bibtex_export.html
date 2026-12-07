@@ -1,0 +1,51 @@
+{% extends "layout.html" %}
+
+{% block title %}Kaikki lähteet{% endblock %}
+
+{% block body %}
+
+<h2>Kaikki lähteet</h2>
+
+<label for="bibtex">BibTeX</label><br />
+<textarea id="bibtex" rows="50" cols="60" readonly>{% for book in data[0] %}
+@book{book{{ book["id"] }},
+  author    = "{{ book["author"] }}",
+  title     = "{{ book["title"] }}",{% if book["year"] %}
+  year      = {{ book["year"] }},{% endif %}{% if book["publisher"] %}
+  publisher = "{{ book["publisher"] }}",{% endif %}
+}
+{% endfor %}
+{% for article in data[1] %}
+@article{article{{ article["id"] }},
+  author    = "{{ article["author"] }}",
+  title     = "{{ article["title"] }}",
+  journal   = "{{ article["journal"] }}",
+  year      = {{ article["year"] }},{% if article["volume"] %}
+  volume    = "{{ article["volume"] }}",{% endif %}{% if article["pages"] %}
+  pages     = "{{ article["pages"] }}",{% endif %}
+}
+{% endfor %}
+{% for inproceedings in data[2] %}
+@inproceedings{inproceedings{{ inproceedings["id"] }},
+  author    = "{{ inproceedings["author"] }}",
+  title     = "{{ inproceedings["title"] }}",
+  year      = {{ inproceedings["year"] }},
+  booktitle = "{{ inproceedings["booktitle"] }}"
+}
+{% endfor %}
+{% for misc in data[3] %}
+@misc{misc{{ misc["id"] }},
+  author    = "{{ misc["author"] }}",
+  title     = "{{ misc["title"] }}",{% if misc["year"] %}
+  year      = {{ misc["year"] }},{% endif %}
+  url       = "{{ misc["url"] }}",
+  urldate   = "{{ misc["urldate"] }}"
+}
+{% endfor %}
+</textarea>
+
+<p>
+<button type="button" onclick="location.href='/all_sources'">Takaisin</button>
+</p>
+
+{% endblock %}

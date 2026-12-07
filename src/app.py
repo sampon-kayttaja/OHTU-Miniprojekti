@@ -117,5 +117,14 @@ def view_misc(misc_id):
     misc = sources.get_misc_by_id(misc_id)
     return render_template("misc.html", misc=misc)
 
+@app.route("/bibtex_export")
+def export_all():
+    books = sources.get_all_books()
+    articles = sources.get_all_articles()
+    inproceedings = sources.get_all_inproceedings()
+    misc = sources.get_all_misc()
+    data = (books, articles, inproceedings, misc)
+    return render_template("/bibtex_export.html", data=data)
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

@@ -5,7 +5,6 @@ Suite Teardown   Close Browser
 
 *** Test Cases ***
 User can export all sources as BibTeX
-    [Tags]  disabled
     Add Book  BibTeX Test Author  BibTeX Book Formatting Check  2026  Test Publisher
     Add Article  BibTeX Test Author  BibTeX Formatting Check  Test Journal  2026  7  10-20
     Add Inproceedings  BibTeX Test Author  BibTeX Inproceedings Formatting Check  2026  Test Conference
