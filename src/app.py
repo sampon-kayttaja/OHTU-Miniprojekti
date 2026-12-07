@@ -88,6 +88,15 @@ def all_sources():
     return render_template("all_sources.html", books=books, articles=articles,
                             inproceedings=inproceedings, misc=misc)
 
+@app.route("/filter_sources")
+def filter_sources(author=None, title=None):
+    books = sources.get_all_books(author=author, title=title)
+    articles = sources.get_all_articles(author=author, title=title)
+    inproceedings = sources.get_all_inproceedings(author=author, title=title)
+    misc = sources.get_all_misc(author=author, title=title)
+    return render_template("all_sources.html", books=books, articles=articles,
+                            inproceedings=inproceedings, misc=misc)
+
 @app.route("/book/<int:book_id>")
 def view_book(book_id):
     book = sources.get_book_by_id(book_id)
