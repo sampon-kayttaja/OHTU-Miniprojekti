@@ -31,9 +31,21 @@ def insert_misc(misc):
         (misc[0], misc[1], misc[2], misc[3], misc[4])
     )
 
-def get_all_books():
+def get_all_books(author=None, title=None):
     book_list = []
-    books = db_helper.query("SELECT id, author, title, year, publisher FROM books")
+    query = "SELECT id, author, title, year, publisher FROM books"
+    if author and title:
+        query += " WHERE author LIKE ? AND title LIKE ?"
+        books = db_helper.query(query, (f"%{author}%", f"%{title}%"))
+    elif author:
+        query += " WHERE author LIKE ?"
+        books = db_helper.query(query, (f"%{author}%",))
+    elif title:
+        query += " WHERE title LIKE ?"
+        books = db_helper.query(query, (f"%{title}%",))
+    else:
+        books = db_helper.query(query)
+
     for book in books:
         book_list.append(
             {
@@ -46,10 +58,21 @@ def get_all_books():
         )
     return book_list
 
-def get_all_articles():
+def get_all_articles(author=None, title=None):
     article_list = []
-    articles = db_helper.query("""SELECT id, author, title, journal, year, volume, pages
-                               FROM articles""")
+    query = "SELECT id, author, title, journal, year, volume, pages FROM articles"
+    if author and title:
+        query += " WHERE author LIKE ? AND title LIKE ?"
+        articles = db_helper.query(query, (f"%{author}%", f"%{title}%"))
+    elif author:
+        query += " WHERE author LIKE ?"
+        articles = db_helper.query(query, (f"%{author}%",))
+    elif title:
+        query += " WHERE title LIKE ?"
+        articles = db_helper.query(query, (f"%{title}%",))
+    else:
+        articles = db_helper.query(query)
+
     for article in articles:
         article_list.append(
             {
@@ -64,10 +87,20 @@ def get_all_articles():
         )
     return article_list
 
-def get_all_inproceedings():
+def get_all_inproceedings(author=None, title=None):
     inproceedings_list = []
-    inproceedings = db_helper.query("""SELECT id, author, title, year, booktitle
-                               FROM inproceedings""")
+    query = "SELECT id, author, title, year, booktitle FROM inproceedings"
+    if author and title:
+        query += " WHERE author LIKE ? AND title LIKE ?"
+        inproceedings = db_helper.query(query, (f"%{author}%", f"%{title}%"))
+    elif author:
+        query += " WHERE author LIKE ?"
+        inproceedings = db_helper.query(query, (f"%{author}%",))
+    elif title:
+        query += " WHERE title LIKE ?"
+        inproceedings = db_helper.query(query, (f"%{title}%",))
+    else:
+        inproceedings = db_helper.query(query)
     for instance in inproceedings:
         inproceedings_list.append(
             {
@@ -80,10 +113,20 @@ def get_all_inproceedings():
         )
     return inproceedings_list
 
-def get_all_misc():
+def get_all_misc(author=None, title=None):
     misc_list = []
-    misc = db_helper.query("""SELECT id, author, title, year, url, urldate
-                               FROM misc""")
+    query = "SELECT id, author, title, year, url, urldate FROM misc"
+    if author and title:
+        query += " WHERE author LIKE ? AND title LIKE ?"
+        misc = db_helper.query(query, (f"%{author}%", f"%{title}%"))
+    elif author:
+        query += " WHERE author LIKE ?"
+        misc = db_helper.query(query, (f"%{author}%",))
+    elif title:
+        query += " WHERE title LIKE ?"
+        misc = db_helper.query(query, (f"%{title}%",))
+    else:
+        misc = db_helper.query(query)
     for instance in misc:
         misc_list.append(
             {
