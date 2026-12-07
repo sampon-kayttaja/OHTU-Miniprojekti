@@ -89,9 +89,10 @@ def all_sources():
                             inproceedings=inproceedings, misc=misc)
 
 @app.route("/filter_sources", methods=["POST"])
-def filter_sources(author=None, title=None):
-    author = request.form.get("author")
-    title = request.form.get("title")
+def filter_sources():
+    author = request.form.get("author").strip() or None
+    title = request.form.get("title").strip() or None
+
     books = sources.get_all_books(author=author, title=title)
     articles = sources.get_all_articles(author=author, title=title)
     inproceedings = sources.get_all_inproceedings(author=author, title=title)
