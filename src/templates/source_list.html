@@ -17,6 +17,7 @@
 
   {% for book in books %}
 
+  <div class="source-item">
   <p>
     Author: {{ book["author"] }}<br />
      Title: {{ book["title"] }}<br />
@@ -25,11 +26,13 @@
   </p>
 
   <a href="/book/{{ book['id'] }}">BibTeX</a>
+  </div>
 
   {% endfor %}
 
   {% for article in articles %}
 
+  <div class="source-item">
   <p>
     Author: {{ article["author"] }}<br />
      Title: {{ article["title"] }}<br />
@@ -40,11 +43,13 @@
   </p>
 
   <a href="/article/{{ article['id'] }}">BibTeX</a>
+  </div>
 
   {% endfor %}
 
   {% for instance in inproceedings %}
     
+  <div class="source-item">
   <p>Author: {{ instance["author"] }}<br />
      Title: {{ instance["title"] }}<br />
      Year: {{ instance["year"] }}<br />
@@ -52,10 +57,12 @@
   </p>
   
   <a href="/inproceedings/{{ instance['id'] }}">BibTeX</a>
+  </div>
   {% endfor %}
 
   {% for instance in misc %}
     
+  <div class="source-item">
   <p>Author: {{ instance["author"] }}<br />
      Title: {{ instance["title"] }}<br />
      {% if instance["year"] != "" %}Year: {{ instance["year"] }}{% endif %}<br />
@@ -64,6 +71,7 @@
   </p>
   
   <a href="/misc/{{ instance['id'] }}">BibTeX</a>
+  </div>
   {% endfor %}
 </section>
 
