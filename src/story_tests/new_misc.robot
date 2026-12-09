@@ -8,7 +8,7 @@ User Can Add A New Misc Source
     Go To New Misc Page
     Add Misc  Kent Beck and others  Manifesto for Agile Software Development  2001  https://agilemanifesto.org/  2026-12-05
 
-    Go To All Sources Page
+    Go To Home Page
 
     Get Text  body  contains  Kent
     Get Text  body  contains  Manifesto for Agile Software Development

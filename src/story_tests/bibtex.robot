@@ -6,7 +6,7 @@ Suite Teardown   Close Browser
 *** Test Cases ***
 Book BibTeX Formatting Is Correct
     Add Book  BibTeX Test Author  BibTeX Book Formatting Check  2026  Test Publisher
-    Go To All Sources Page
+    Go To Home Page
     Click  xpath=(//p[contains(., "BibTeX Book Formatting Check")]/following-sibling::a)[1]
     Get Text  id=bibtex  contains  @book{book
     Get Text  id=bibtex  contains  author    = "BibTeX Test Author"
@@ -16,7 +16,7 @@ Book BibTeX Formatting Is Correct
 
 Article BibTeX Formatting Is Correct
     Add Article  BibTeX Test Author  BibTeX Formatting Check  Test Journal  2026  7  10-20
-    Go To All Sources Page
+    Go To Home Page
     Click  xpath=(//p[contains(., "BibTeX Formatting Check")]/following-sibling::a)[1]
     Get Text  id=bibtex  contains  @article{article
     Get Text  id=bibtex  contains  author    = "BibTeX Test Author"
@@ -28,7 +28,7 @@ Article BibTeX Formatting Is Correct
 
 Inproceedings BibTeX Formatting Is Correct
     Add Inproceedings  BibTeX Test Author  BibTeX Inproceedings Formatting Check  2026  Test Conference
-    Go To All Sources Page
+    Go To Home Page
     Click  xpath=(//p[contains(., "BibTeX Inproceedings Formatting Check")]/following-sibling::a)[1]
     Get Text  id=bibtex  contains  @inproceedings{inproceedings
     Get Text  id=bibtex  contains  author    = "BibTeX Test Author"
@@ -38,7 +38,7 @@ Inproceedings BibTeX Formatting Is Correct
 
 Misc BibTeX Formatting is Correct
     Add Misc  Kent Beck and others  Manifesto for Agile Software Development  2001  https://agilemanifesto.org/  2026-12-05
-    Go To All Sources Page
+    Go To Home Page
     Click  xpath=(//p[contains(., "Manifesto for Agile Software Development")]/following-sibling::a)[1]
     Get Text  id=bibtex  contains  @misc{misc
     Get Text  id=bibtex  contains  author    = "Kent Beck and others"

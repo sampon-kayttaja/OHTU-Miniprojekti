@@ -9,7 +9,6 @@ ${NEW_BOOK_URL}  http://${SERVER}/new_book
 ${NEW_ARTICLE_URL}  http://${SERVER}/new_article
 ${NEW_INPROCEEDINGS_URL}  http://${SERVER}/new_inproceedings
 ${NEW_MISC_URL}  http://${SERVER}/new_misc
-${ALL_SOURCES_URL}  http://${SERVER}/all_sources
 ${EXPORT_BIBTEX_URL}  http://${SERVER}/bibtex_export
 ${BROWSER}    chromium
 ${HEADLESS}   false
@@ -38,9 +37,6 @@ Go To New Inproceedings Page
 
 Go To New Misc Page
     Go To  ${NEW_MISC_URL}
-
-Go To All Sources Page
-    Go To  ${ALL_SOURCES_URL}
 
 Go To Export BibTeX Page
     Go To  ${EXPORT_BIBTEX_URL}

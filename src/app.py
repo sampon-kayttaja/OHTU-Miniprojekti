@@ -79,15 +79,6 @@ def send_misc():
 
     return redirect("/")
 
-@app.route("/all_sources")
-def all_sources():
-    books = sources.get_all_books()
-    articles = sources.get_all_articles()
-    inproceedings = sources.get_all_inproceedings()
-    misc = sources.get_all_misc()
-    return render_template("all_sources.html", books=books, articles=articles,
-                            inproceedings=inproceedings, misc=misc)
-
 @app.route("/filter_sources", methods=["POST"])
 def filter_sources():
     author = request.form.get("author", "").strip() or None
@@ -97,7 +88,7 @@ def filter_sources():
     articles = sources.get_all_articles(author=author, title=title)
     inproceedings = sources.get_all_inproceedings(author=author, title=title)
     misc = sources.get_all_misc(author=author, title=title)
-    return render_template("all_sources.html", books=books, articles=articles,
+    return render_template("index.html", books=books, articles=articles,
                             inproceedings=inproceedings, misc=misc,
                             author=author, title=title)
 
