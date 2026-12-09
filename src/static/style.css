@@ -47,6 +47,16 @@ h2 {
     width: 100%;
 }
 
+.form-section details {
+    margin-bottom: 1em;
+}
+
+.form-section summary {
+    cursor: pointer;
+    font-weight: bold;
+    margin-bottom: 0.5em;
+}
+
 .form-section input {
     box-sizing: border-box;
     width: 100%;
