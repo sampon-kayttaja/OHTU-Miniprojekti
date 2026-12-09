@@ -79,3 +79,8 @@ button {
     padding: 5px 30px;
     cursor: pointer;
 }
+
+.bibtex-download-button {
+    display: block;
+    margin-bottom: 0.75em;
+}
