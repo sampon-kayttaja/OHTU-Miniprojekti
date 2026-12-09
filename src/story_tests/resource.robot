@@ -92,5 +92,12 @@ Filter By Author
     Fill Text  id=title  ${EMPTY}
     Click  role=button[name="Suodata"]
 
+Filter By Title
+    [Arguments]  ${title}
+    Go To Home Page
+    Fill Text  id=author  ${EMPTY}
+    Fill Text  id=title  ${title}
+    Click  role=button[name="Suodata"]
+
 Clear Author Filter
     Click  text=Tyhjennä suodatus
