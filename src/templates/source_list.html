@@ -2,22 +2,22 @@
 <h2>Kaikki lähteet</h2>
 
   <details id="filter-panel"{% if author or title %} open{% endif %}>
-    <summary>Filter sources</summary>
+    <summary>Filtteröi lähteitä</summary>
     <form action="/filter_sources" method="post">
       <label for="author">Author</label><br />
       <input id="author" name="author" type="text" value="{{ author or '' }}" /><br />
       <label for="title">Title</label><br />
       <input id="title" name="title" type="text" value="{{ title or '' }}" /><br />
-      <button type="submit">Filter</button>
+      <button type="submit">Filtteröi</button>
     </form>
   </details>
 
   {% if author and title %}
-  <p>Filtering by author: {{ author }} and title: {{ title }}</p>
+  <p>Author: {{ author }}, Title: {{ title }}</p>
   {% elif author %}
-  <p>Filtering by author: {{ author }}</p>
+  <p>Author: {{ author }}</p>
   {% elif title %}
-  <p>Filtering by title: {{ title }}</p>
+  <p>Title: {{ title }}</p>
   {% endif %}
 
   <button type="button" onclick="location.href='/bibtex_export'">Lataa kaikki</button>
