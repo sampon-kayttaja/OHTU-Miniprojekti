@@ -1,6 +1,16 @@
 <section class="form-section">
 <h2>Kaikki lähteet</h2>
-   <button type="button" onclick="location.href='/bibtex_export'">Lataa kaikki</button>
+
+  <form action="/filter_sources" method="post">
+    <label for="author">Author</label><br />
+    <input id="author" name="author" type="text" value="{{ author or '' }}" /><br />
+    <label for="title">Title</label><br />
+    <input id="title" name="title" type="text" value="{{ title or '' }}" /><br />
+    <button type="submit">Filter</button>
+  </form>
+
+  <button type="button" onclick="location.href='/bibtex_export'">Lataa kaikki</button>
+
   {% for book in books %}
 
   <p>

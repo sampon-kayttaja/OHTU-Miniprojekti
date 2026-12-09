@@ -90,15 +90,16 @@ def all_sources():
 
 @app.route("/filter_sources", methods=["POST"])
 def filter_sources():
-    author = request.form.get("author").strip() or None
-    title = request.form.get("title").strip() or None
+    author = request.form.get("author", "").strip() or None
+    title = request.form.get("title", "").strip() or None
 
     books = sources.get_all_books(author=author, title=title)
     articles = sources.get_all_articles(author=author, title=title)
     inproceedings = sources.get_all_inproceedings(author=author, title=title)
     misc = sources.get_all_misc(author=author, title=title)
     return render_template("all_sources.html", books=books, articles=articles,
-                            inproceedings=inproceedings, misc=misc)
+                            inproceedings=inproceedings, misc=misc,
+                            author=author, title=title)
 
 @app.route("/book/<int:book_id>")
 def view_book(book_id):
