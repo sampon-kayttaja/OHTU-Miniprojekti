@@ -84,3 +84,13 @@ Add Misc
     Fill Text  id=url  ${url}
     Fill Text  id=urldate  ${urldate}
     Click  text=Tallenna
+
+Filter By Author
+    [Arguments]  ${author}
+    Go To Home Page
+    Fill Text  id=author  ${author}
+    Fill Text  id=title  ${EMPTY}
+    Click  role=button[name="Suodata"]
+
+Clear Author Filter
+    Click  text=Tyhjennä suodatus
