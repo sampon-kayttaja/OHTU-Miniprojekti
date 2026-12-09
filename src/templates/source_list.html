@@ -1,24 +1,17 @@
 <section class="form-section">
 <h2>Kaikki lähteet</h2>
 
-  <details id="filter-panel"{% if author or title %} open{% endif %}>
-    <summary>Filtteröi lähteitä</summary>
+  <details id="filter-panel" open>
+    <summary>Suodata lähteitä</summary>
     <form action="/filter_sources" method="post">
       <label for="author">Author</label><br />
       <input id="author" name="author" type="text" value="{{ author or '' }}" /><br />
       <label for="title">Title</label><br />
       <input id="title" name="title" type="text" value="{{ title or '' }}" /><br />
-      <button type="submit">Filtteröi</button>
+      <button type="submit">Suodata</button>
+      <button type="button" onclick="window.location.href='/'">Tyhjennä suodatus</button>
     </form>
   </details>
-
-  {% if author and title %}
-  <p>Author: {{ author }}, Title: {{ title }}</p>
-  {% elif author %}
-  <p>Author: {{ author }}</p>
-  {% elif title %}
-  <p>Title: {{ title }}</p>
-  {% endif %}
 
   <button type="button" onclick="location.href='/bibtex_export'">Lataa kaikki</button>
 
@@ -73,3 +66,16 @@
   <a href="/misc/{{ instance['id'] }}">BibTeX</a>
   {% endfor %}
 </section>
+
+<script>
+  const filterPanel = document.getElementById("filter-panel");
+  const savedFilterPanelState = localStorage.getItem("source-filter-panel-open");
+
+  if (savedFilterPanelState !== null) {
+    filterPanel.open = savedFilterPanelState === "true";
+  }
+
+  filterPanel.addEventListener("toggle", () => {
+    localStorage.setItem("source-filter-panel-open", String(filterPanel.open));
+  });
+</script>
