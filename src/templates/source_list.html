@@ -15,6 +15,10 @@
 
   <button class="bibtex-download-button" type="button" onclick="location.href='/bibtex_export'">Lataa kaikki</button>
 
+  {% if articles == [] and articles == [] and inproceedings == [] and misc == [] %}
+    <p>Ei lähdeitä</p>
+  {% endif %}
+
   {% for book in books %}
 
   <div class="source-item">
