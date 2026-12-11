@@ -110,5 +110,19 @@ class TestSources(unittest.TestCase):
     def test_get_unknown_misc_returns_none(self):
         self.assertIsNone(sources.get_misc_by_id(99))
 
+    def test_get_all_sources_works_with_filters(self):
+        source_getters = (
+            (sources.get_all_books, self.book),
+            (sources.get_all_articles, self.article),
+            (sources.get_all_inproceedings, self.inproceedings),
+            (sources.get_all_misc, self.misc),
+        )
+        for getter, expected in source_getters:
+            self.assertEqual(getter(author="Author"), [expected])
+            self.assertEqual(getter(title="Title"), [expected])
+            self.assertEqual(
+                getter(author="Author", title="Title"), [expected]
+            )
+
 if __name__ == "__main__":
     unittest.main()
